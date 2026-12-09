@@ -1,0 +1,70 @@
+async function addStudent() {
+
+    const student = {
+        name: document.getElementById("name").value,
+        rollNo: document.getElementById("rollNo").value,
+        department: document.getElementById("department").value,
+        email: document.getElementById("email").value,
+        marks: Number(document.getElementById("marks").value),
+        attendance: Number(document.getElementById("attendance").value)
+    };
+
+    if (!student.name || !student.rollNo || !student.email) {
+        alert("Please enter student details");
+        return;
+    }
+
+    const response = await fetch("/add-student", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(student)
+    });
+
+    const result = await response.json();
+    alert(result.message);
+
+    loadStudents();
+}
+
+async function loadStudents() {
+
+    const response = await fetch("/students");
+    const students = await response.json();
+
+    const list = document.getElementById("studentList");
+    list.innerHTML = "";
+
+    students.forEach(student => {
+
+        list.innerHTML += `
+            <tr>
+                <td>${student.name}</td>
+                <td>${student.rollNo}</td>
+                <td>${student.department}</td>
+                <td>${student.email}</td>
+                <td>${student.marks}</td>
+                <td>${student.attendance}%</td>
+                <td>
+                    <button class="delete"
+                    onclick="deleteStudent('${student._id}')">
+                    Delete
+                    </button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+async function deleteStudent(id) {
+
+    await fetch("/delete-student/" + id, {
+        method: "DELETE"
+    });
+
+    alert("Student Deleted Successfully!");
+    loadStudents();
+}
+
+loadStudents();

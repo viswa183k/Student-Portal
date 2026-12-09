@@ -1,0 +1,13 @@
+student-academic-portal/
+│
+├── models/
+│   └── Student.js
+│
+├── public/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+├── server.js
+├── package.json
+└── README.md
